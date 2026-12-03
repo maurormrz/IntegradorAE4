@@ -1,0 +1,768 @@
+/* Tema oscuro del tablero: fondo azul noche, acentos ámbar y turquesa */
+:root {
+  --fondo: #0f172a;
+  --panel: #1e293b;
+  --panel-alto: #273449;
+  --borde: #334155;
+  --texto: #e2e8f0;
+  --suave: #94a3b8;
+  --ambar: #f59e0b;
+  --turquesa: #2dd4bf;
+  --rojo: #fca5a5;
+  --verde: #86efac;
+  color-scheme: dark;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+h3 {
+  margin: 0;
+  color: var(--turquesa);
+  font-size: 1rem;
+}
+
+.suave {
+  color: var(--suave);
+  font-size: 0.9rem;
+  font-weight: normal;
+}
+
+.vacia {
+  margin: 0;
+  color: var(--suave);
+  font-style: italic;
+}
+
+/* Barra de arriba: marca, pestañas (enlaces con #/ruta) y usuario */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: rgb(15 23 42 / 94%);
+  border-bottom: 1px solid var(--borde);
+}
+
+.marca {
+  color: var(--ambar);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+}
+
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pestanas a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--suave);
+  text-decoration: none;
+}
+
+.pestanas a:hover {
+  background: var(--panel);
+  color: var(--texto);
+}
+
+.pestanas a.activa {
+  background: var(--ambar);
+  color: #1f1300;
+  font-weight: 700;
+}
+
+.sin-usuario .pestanas {
+  visibility: hidden;
+}
+
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 4px 14px 4px 4px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.vista {
+  padding: 24px;
+}
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Avatares con iniciales */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--turquesa);
+  color: #042f2e;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Controles */
+button,
+input,
+select,
+textarea {
+  padding: 8px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--fondo);
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  background: var(--panel-alto);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--turquesa);
+}
+
+button.principal {
+  border-color: var(--ambar);
+  background: var(--ambar);
+  color: #1f1300;
+  font-weight: 700;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--ambar);
+}
+
+.error {
+  min-height: 1.2em;
+  margin: 0;
+  color: var(--rojo);
+}
+
+.ok {
+  margin: 0;
+  color: var(--verde);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.en-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.en-fila input {
+  flex: 1 1 220px;
+  max-width: 420px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.chip {
+  padding: 4px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--panel-alto);
+  font-size: 0.85rem;
+}
+
+.chip.encendido {
+  border-color: var(--ambar);
+  background: rgb(245 158 11 / 20%);
+  color: var(--ambar);
+}
+
+.elegible {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+}
+
+.elegible:has(input:checked) {
+  border-color: var(--turquesa);
+  background: rgb(45 212 191 / 15%);
+}
+
+.pildora {
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: rgb(245 158 11 / 15%);
+  color: var(--ambar);
+  font-size: 0.75rem;
+}
+
+.pildora.con {
+  background: rgb(45 212 191 / 15%);
+  color: var(--turquesa);
+}
+
+.pildora.sin {
+  background: rgb(252 165 165 / 15%);
+  color: var(--rojo);
+}
+
+/* Tablero: las cuatro bandejas como columnas */
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.herramientas input[type="search"] {
+  width: min(420px, 100%);
+}
+
+.interruptor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 160px;
+  padding: 12px;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.columna h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--suave);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.contador {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--panel-alto);
+  color: var(--texto);
+}
+
+.nuevos {
+  margin-left: auto;
+  color: var(--ambar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Tarjeta de un correo: no leído = franja ámbar a la izquierda (RF-08) */
+.tarjeta {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-left: 4px solid transparent;
+  border-radius: 12px;
+  background: var(--panel-alto);
+  text-align: left;
+}
+
+.tarjeta.no-leido {
+  border-left-color: var(--ambar);
+}
+
+.tarjeta.no-leido .asunto {
+  color: #fff;
+  font-weight: 700;
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.quien,
+.asunto,
+.extracto {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.quien,
+.extracto {
+  color: var(--suave);
+  font-size: 0.82rem;
+}
+
+.estrella {
+  color: var(--ambar);
+}
+
+.etiqueta {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--fondo);
+  color: var(--turquesa);
+  font-size: 0.75rem;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+/* Botón flotante para redactar */
+.flotante {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--ambar);
+  box-shadow: 0 8px 24px rgb(245 158 11 / 35%);
+  color: #1f1300;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* Ventana modal (leer y redactar) */
+.ventana {
+  width: min(640px, 92vw);
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 50%);
+  color: var(--texto);
+}
+
+.ventana::backdrop {
+  background: rgb(2 6 23 / 72%);
+}
+
+.leer,
+.redactar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.ventana header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ventana header p {
+  margin: 2px 0 0;
+}
+
+.ventana footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cerrar {
+  margin-left: auto;
+  border: none;
+  background: none;
+  font-size: 1.1rem;
+}
+
+.cuerpo {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--fondo);
+  white-space: pre-wrap;
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+/* Aviso de éxito, arriba al centro */
+.aviso {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  z-index: 10;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--turquesa);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+  color: #042f2e;
+  font-weight: 700;
+  transform: translateX(-50%);
+  pointer-events: none; /* no tapa los clics mientras se ve */
+}
+
+/* Ingreso: "¿Quién sos?" */
+.ingreso {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 900px;
+  margin: 24px auto;
+  text-align: center;
+}
+
+.usuarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.usuario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.usuario .avatar {
+  width: 64px;
+  height: 64px;
+  font-size: 1.3rem;
+}
+
+.usuario.actual {
+  border-color: var(--ambar);
+}
+
+.nombre {
+  font-weight: 700;
+}
+
+/* Carpetas inteligentes */
+.progreso {
+  max-width: 420px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+.progreso span {
+  display: block;
+  height: 100%;
+  background: var(--ambar);
+}
+
+.carpetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.carpeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--panel);
+  text-align: left;
+}
+
+.carpeta.abierta {
+  border-color: var(--ambar);
+}
+
+.tipo,
+.cuentas {
+  color: var(--suave);
+  font-size: 0.8rem;
+}
+
+.cuentas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.cuentas b {
+  color: var(--ambar);
+}
+
+.nuevas,
+.dos,
+.listas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.regla {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.regla select,
+.regla input[name^="valor"] {
+  min-width: 0;
+}
+
+.no {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Directorio y listas */
+.contactos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.contacto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.contacto.resaltado {
+  border-color: var(--ambar);
+  box-shadow: 0 0 0 2px rgb(245 158 11 / 30%);
+}
+
+.contacto.editando input {
+  flex: 1 1 140px;
+}
+
+.datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.datos .suave {
+  overflow-wrap: anywhere;
+}
+
+/* Los botones van en su propia fila para que el email se vea entero */
+.acciones {
+  display: flex;
+  flex-basis: 100%;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.miembros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.miembro {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 2px;
+  border-radius: 999px;
+  background: var(--panel-alto);
+}
+
+.miembro .avatar {
+  width: 26px;
+  height: 26px;
+  font-size: 0.7rem;
+}
+
+.aviso-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Resumen: indicadores y barras */
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.indicador b {
+  color: var(--ambar);
+  font-size: 2rem;
+}
+
+.medida {
+  display: grid;
+  grid-template-columns: 110px 1fr 190px;
+  align-items: center;
+  gap: 12px;
+}
+
+.medida details {
+  grid-column: 1 / -1;
+  color: var(--suave);
+}
+
+.medidor {
+  position: relative;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--fondo);
+}
+
+.medidor span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 999px;
+}
+
+.medidor .total {
+  background: var(--turquesa);
+}
+
+.medidor .sin-leer {
+  background: var(--ambar);
+}
+
+/* Pantallas medianas: dos columnas; angostas: una sola */
+@media (max-width: 1000px) {
+  .tablero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cabecera {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .pestanas {
+    flex-wrap: nowrap;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .vista {
+    padding: 16px 12px;
+  }
+
+  /* minmax(0, 1fr): la columna puede achicarse más que su texto más largo */
+  .tablero,
+  .medida {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
