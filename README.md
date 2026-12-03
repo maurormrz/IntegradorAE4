@@ -253,3 +253,12 @@ classDiagram
 ## Metodología
 
 Desarrollo guiado por pruebas (TDD): primero el test que falla, después el código mínimo que lo hace pasar, y por último el refactor. La cobertura es del 100 %, y los tests se verificaron rompiendo el código a propósito (mutaciones manuales) para confirmar que fallan.
+
+## Interfaces
+
+```bash
+npm run interfaz:ramirez   # http://localhost:5173
+npm run interfaz:caceres   # http://localhost:5174
+```
+
+Se cierran con `Ctrl + C`.

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestor de Correos</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✉</text></svg>"
+    />
+    <link rel="stylesheet" href="./estilos.css" />
+  </head>
+  <body>
+    <header class="encabezado">
+      <h1>✉ Gestor de Correos</h1>
+      <label class="en-fila">
+        Usuario
+        <select id="usuario"></select>
+      </label>
+      <button id="nuevo-usuario" type="button">+ Usuario</button>
+      <form id="buscar" class="en-fila">
+        <input name="texto" type="search" placeholder="Buscar en Entrada…" />
+        <button type="submit">Buscar</button>
+      </form>
+    </header>
+    <nav id="menu" class="menu"></nav>
+    <main id="contenido" class="contenido"></main>
+    <div id="mensaje" class="mensaje" role="alert" hidden></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

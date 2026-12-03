@@ -1,0 +1,400 @@
+/* Colores y tipografía de toda la interfaz */
+:root {
+  --fondo: #f3f5f9;
+  --panel: #ffffff;
+  --borde: #dfe4ec;
+  --texto: #1f2937;
+  --suave: #6b7280;
+  --azul: #2563eb;
+  --azul-claro: #e8efff;
+  --rojo: #b42318;
+  --rojo-claro: #fdecea;
+  --verde: #1e7b34;
+  --verde-claro: #e7f6ea;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Tres zonas: encabezado arriba, menú a la izquierda y contenido */
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+.encabezado {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--borde);
+}
+
+.encabezado h1 {
+  margin: 0 auto 0 0;
+  font-size: 1.2rem;
+}
+
+.en-fila {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 12px;
+  background: var(--panel);
+  border-right: 1px solid var(--borde);
+}
+
+.menu button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: none;
+  text-align: left;
+}
+
+.menu button:hover {
+  background: var(--fondo);
+}
+
+.menu button.activo {
+  background: var(--azul-claro);
+  color: var(--azul);
+  font-weight: 600;
+}
+
+/* Contador de no leídos de la Entrada */
+.menu button b {
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--azul);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.contenido {
+  min-width: 0;
+  padding: 20px 24px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.3rem;
+}
+
+h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.ayuda {
+  color: var(--suave);
+  font-size: 0.9rem;
+  font-weight: normal;
+}
+
+.vacio {
+  color: var(--suave);
+  font-style: italic;
+}
+
+.titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.titulo h2 {
+  margin: 0;
+}
+
+/* Bandejas: lista a la izquierda y detalle a la derecha */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(280px, 2fr) 3fr;
+  align-items: start;
+  gap: 16px;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lista li {
+  display: grid;
+  grid-template-columns: 8px 9rem 1fr 1rem;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.lista li:last-child {
+  border-bottom: none;
+}
+
+.panel .lista li {
+  cursor: pointer;
+}
+
+.panel .lista li:hover {
+  background: var(--fondo);
+}
+
+.lista li.elegido {
+  background: var(--azul-claro);
+}
+
+.lista .quien,
+.lista .asunto {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lista .quien {
+  color: var(--suave);
+}
+
+/* RF-08: los no leídos se ven distintos (negrita y punto azul) */
+.punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.no-leido {
+  font-weight: 700;
+}
+
+.no-leido .quien {
+  color: var(--texto);
+}
+
+.no-leido .punto {
+  background: var(--azul);
+}
+
+.estrella {
+  color: #d4a106;
+}
+
+.tarjeta,
+.detalle {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+
+.detalle dl {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 4px 8px;
+  margin: 0 0 12px;
+  color: var(--suave);
+}
+
+.detalle dd {
+  margin: 0;
+  color: var(--texto);
+}
+
+.cuerpo {
+  padding-top: 12px;
+  border-top: 1px solid var(--borde);
+  white-space: pre-wrap;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Controles de formulario */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 7px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--panel);
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--azul);
+}
+
+button.principal {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 680px;
+}
+
+.formulario button {
+  align-self: flex-start;
+}
+
+.tarjeta form + form {
+  margin-top: 12px;
+}
+
+.formulario label,
+.en-linea label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.formulario .casilla,
+.casilla {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.en-linea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+fieldset {
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+/* Filtros registrados como etiquetas */
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.etiquetas li {
+  padding: 4px 12px;
+  border-radius: 16px;
+  background: var(--azul-claro);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+}
+
+.tabla th,
+.tabla td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* Botones dentro de una fila de tabla */
+.botones {
+  white-space: nowrap;
+}
+
+.botones button + button {
+  margin-left: 6px;
+}
+
+.tabla tr.elegido {
+  background: var(--azul-claro);
+}
+
+/* Cartel de mensajes: verde si salió bien, rojo con el error si no */
+.mensaje {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: 440px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+}
+
+.mensaje.error {
+  background: var(--rojo-claro);
+  border: 1px solid var(--rojo);
+  color: var(--rojo);
+}
+
+.mensaje.exito {
+  background: var(--verde-claro);
+  border: 1px solid var(--verde);
+  color: var(--verde);
+}
+
+/* Pantallas angostas: todo en una columna */
+@media (max-width: 800px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: none;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .panel {
+    grid-template-columns: 1fr;
+  }
+}
