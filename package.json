@@ -3,11 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "compilar": "tsc --noEmit && tsc --noEmit -p interfazRamirez && tsc --noEmit -p interfazCaceres",
+    "compilar": "tsc --noEmit && tsc --noEmit -p interfazRamirez",
     "test": "jest",
     "test:coverage": "jest --coverage",
-    "interfaz:ramirez": "vite interfazRamirez --port 5173 --open",
-    "interfaz:caceres": "vite interfazCaceres --port 5174 --open"
+    "interfaz:ramirez": "vite interfazRamirez --port 5173 --open"
   },
   "repository": {
     "type": "git",
