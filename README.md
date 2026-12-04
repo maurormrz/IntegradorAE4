@@ -258,7 +258,6 @@ Desarrollo guiado por pruebas (TDD): primero el test que falla, después el cód
 
 ```bash
 npm run interfaz:ramirez   # http://localhost:5173
-npm run interfaz:caceres   # http://localhost:5174
 ```
 
 Se cierran con `Ctrl + C`.
